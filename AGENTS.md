@@ -75,7 +75,9 @@ or points to this file and nothing more.
 
 Run `npm test` after touching the record's `seed`, `store`, or `schema`, or the portfolio
 `snapshot`, because those suites pin parsing, sorting, the localStorage fallback, the
-record contract, and the export contract.
+record contract, and the export contract. Every suite holds for whatever record the
+repository carries, so none may lean on what an entry says, except `tests/src/content/`,
+which is about the demo and is deleted with it.
 
 The checks report at two levels. A failure is a verdict, it stops the command, and it
 means a rule the tool fully decides has been broken. A warning is advice, it leaves the

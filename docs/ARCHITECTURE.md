@@ -316,7 +316,9 @@ nothing and a short one fails a sound suite on a busy machine.
 
 The suites here are characterization and unit tests over the record's labels, schema, seed,
 store, shelves, and ordering, the site identity and palette, the portfolio snapshot, and the
-date, skill and text libraries. The reasoning behind the rules is recorded in
+date, skill and text libraries, and one draws every page from the committed record. They hold
+whatever that record says, all but `tests/src/content/`, which is about the demo and leaves
+with it. The reasoning behind the rules is recorded in
 [decision 0013, Adopt the style's test contract](decisions/0013-adopt-the-styles-test-contract.md),
 and the rules themselves are owned by the style.
 

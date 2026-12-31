@@ -95,7 +95,7 @@ The annotated map of the whole system, including the layer rule and the boundari
    derives the URL base from the repository name, so any name works. The one exception is
    a user page (a repo named `<username>.github.io`) or a custom domain, where you edit
    one line in the workflow and set `VITE_BASE_PATH` to `/`.
-4. **Make it yours.** Replace the demo record as described below. Who you are lives in `src/content/settings/profile.md`, the site name and metas live in `site.json`, and the colors live in `palette.json`.
+4. **Make it yours.** Replace the demo record as described below, and delete `tests/src/content/` with it, the one suite that is about the demo. Who you are lives in `src/content/settings/profile.md`, the site name and metas live in `site.json`, and the colors live in `palette.json`.
 
 The shipped seed is a self-documenting demo set in a small fantasy world. It is the record of Wren Emberquill, an artificer of Cinderfen, and every entry's body states which field, variant, or edge case it demonstrates, so nothing in it can be mistaken for a real person or credential. Browse the running site once before replacing the files.
 
