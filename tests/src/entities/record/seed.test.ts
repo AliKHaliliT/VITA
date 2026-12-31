@@ -3,6 +3,8 @@
 // or a section's order, and a deployment runs it before it publishes. The
 // second half hands the door files of its own.
 
+import { existsSync, readdirSync } from "node:fs";
+import { resolve } from "node:path";
 import { describe, expect, it } from "vitest";
 import { loadInitialData, loadSettings, orderingFor, readSeedFile } from "@/entities/record/seed";
 import { ContentType } from "@/entities/record/model";
@@ -16,6 +18,9 @@ const ALL_TYPES: ContentType[] = [
 type Loose = Record<string, unknown>;
 const load = (type: ContentType) => loadInitialData(type) as unknown as Loose[];
 
+// Where a person finds a type's files, where that is not a folder of its own name.
+const FOLDERS: Partial<Record<ContentType, string>> = { posts: "garden", trips: "travel/cities", countries: "travel/countries" };
+
 // The field each dated type is ordered by, and how it is read.
 const DATED: Partial<Record<ContentType, string>> = {
   updates: "date", blog: "date", awards: "date", speaking: "date", certificates: "date", trips: "date", posts: "date",
@@ -24,6 +29,12 @@ const DATED: Partial<Record<ContentType, string>> = {
 };
 
 describe("the committed record", () => {
+  it.each(ALL_TYPES)("%s: every markdown file of its folder is an item", (type) => {
+    const folder = resolve(import.meta.dirname, "../../../../src/content", FOLDERS[type] ?? type);
+    const files = existsSync(folder) ? readdirSync(folder).filter((file) => file.endsWith(".md")) : [];
+    expect(load(type)).toHaveLength(files.length);
+  });
+
   it.each(ALL_TYPES)("%s: every item has the base fields", (type) => {
     for (const item of load(type)) {
       const at = `${type}/${String(item.slug)}`;
