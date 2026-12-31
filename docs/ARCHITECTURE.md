@@ -263,10 +263,6 @@ The build reaching into an entity slice is the one deliberate exception to the l
 rule: `meta.ts` and `paletteCss.ts` are dependency-free by design precisely so the Vite
 plugins can read them at build time, before any layer exists.
 
-The rule this system enforces: **no personal strings in source code**. Everything
-owner-specific lives in `src/content/` (markdown, `profile.md`, `site.json`, `palette.json`),
-which is exactly what the companion admin panel produces.
-
 ---
 
 ## Travel hierarchy
