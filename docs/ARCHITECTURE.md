@@ -290,10 +290,6 @@ Join key: `trip.country === country.name` (an exact string match, so it must be 
   localStorage overrides are per-browser only until exported and committed as seed files.
 - **`ContentType` includes `"settings"`** but settings is a single `UserSettings` object, not an
   `AnyContentItem[]`. It is handled separately in the record's context and store.
-- **Blog versus Garden**: Garden (`posts`) is personal knowledge management, atomic notes; Blog
-  is polished long-form articles for external readers.
-- **Updates subtypes**: `note` (a short thought), `link` (a link plus commentary), `milestone`
-  (a significant event).
 
 ## Testing
 
@@ -318,7 +314,9 @@ The suites here are characterization and unit tests over the record's labels, sc
 store, shelves, and ordering, the site identity and palette, the portfolio snapshot, and the
 date, skill and text libraries, and one draws every page from the committed record. They hold
 whatever that record says, all but `tests/src/content/`, which is about the demo and leaves
-with it. The reasoning behind the rules is recorded in
+with it, and the deploy runs them before it publishes, under
+[decision 0033, Publish only a record every page can draw](decisions/0033-publish-only-a-record-every-page-can-draw.md).
+The reasoning behind the rules is recorded in
 [decision 0013, Adopt the style's test contract](decisions/0013-adopt-the-styles-test-contract.md),
 and the rules themselves are owned by the style.
 

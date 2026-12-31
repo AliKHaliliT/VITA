@@ -90,7 +90,7 @@ The annotated map of the whole system, including the layer rule and the boundari
 ## Make it your portfolio
 
 1. **Use this template.** Click "Use this template" on GitHub and create your repository. Any name works, because the deploy adapts to it.
-2. **Turn on Pages.** In your new repo, open Settings, then Pages, and set the source to **GitHub Actions**. The included [deploy workflow](.github/workflows/deploy.yml) builds and publishes on every push to `main`.
+2. **Turn on Pages.** In your new repo, open Settings, then Pages, and set the source to **GitHub Actions**. The included [deploy workflow](.github/workflows/deploy.yml) tests, builds and publishes on every push to `main`.
 3. **Push.** Your site goes live at `https://<username>.github.io/<repo>/`. The workflow
    derives the URL base from the repository name, so any name works. The one exception is
    a user page (a repo named `<username>.github.io`) or a custom domain, where you edit
@@ -241,7 +241,7 @@ is listed here too because most of the engineering lives there.
 - Social and SEO metas baked at build from the identity seed, per-page titles, and deep links that survive hard refreshes on GitHub Pages
 - Obfuscated email chips instead of scrapeable mailto links
 - Empty sections hide themselves, so nothing advertises a page with no content
-- CI ships with the template; every push type-checks, lints, tests, and builds before it deploys
+- CI ships with the template; every push is type-checked, linted, tested, and built, and a record some page cannot draw never replaces the live site
 
 ---
 
